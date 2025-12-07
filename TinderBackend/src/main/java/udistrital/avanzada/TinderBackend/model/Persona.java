@@ -1,46 +1,58 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package udistrital.avanzada.TinderBackend.model;
 
-import jakarta.persistence.*;
-import jakarta.validation.constraints.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.MappedSuperclass;
+import jakarta.validation.constraints.NotBlank;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.time.LocalDate;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
 /**
+ * 
+ * @author Sofia
+ * @version 1.2
+ * @since 6/12/2025
+ * 
+ * Clase base abstracta que representa a una persona dentro del sistema.
  *
- * @author sarit
+ * <p>
+ * Provee atributos comunes como id, nombre, fecha de registro y ciudad,
+ * que pueden ser reutilizados por entidades concretas como Usuario o un futuro Administrador.
+ * </p>
  */
+@Getter
+@Setter
+@MappedSuperclass
+public abstract class Persona {
 
-@Data
-@NoArgsConstructor
-@Entity
-@Inheritance(strategy = InheritanceType.JOINED)
-@Table(name = "personas")
-public class Persona {
+    /**
+     * Identificador único de la persona en la base de datos.
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    
-    @NotBlank(message = "El nombre no puede estar vacío")
-    private String nombre;
+    protected Long id;
 
-    @NotBlank(message = "El apellido no puede estar vacío")
-    private String apellido;
+    /**
+     * Nombre completo de la persona.
+     */
+    @NotBlank
+    @Column(nullable = false)
+    protected String nombre;
 
-    @NotNull(message = "La fecha de nacimiento es obligatoria")
-    @Past(message = "La fecha de nacimiento debe estar en el pasado")
-    private LocalDate fechaNacimiento;
+    /**
+     * Fecha en la que la persona se registró en la red social.
+     */
+    @Column(nullable = false)
+    protected LocalDate fechaRegistro;
 
-    @Min(value = 18, message = "La edad mínima es 18")
-    private Integer edad;  // ✔ AHORA SE GUARDA EN BD
-
-    @NotBlank(message = "El género no puede estar vacío")
-    private String genero;
-
-    @NotBlank(message = "La ciudad no puede estar vacía")
-    private String ciudad;
-} 
+    /**
+     * Ciudad o ubicación principal asociada a la persona.
+     */
+    @NotBlank
+    @Column(nullable = false)
+    protected String ciudad;
+}

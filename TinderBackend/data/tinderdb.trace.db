@@ -1,0 +1,8 @@
+2025-12-06 16:06:12.596191-05:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * FROM FOTOS MATCHES [*]USUARIOS"
+Syntax error in SQL statement "SELECT * FROM FOTOS MATCHES [*]USUARIOS"; SQL statement:
+SELECT * FROM FOTOS MATCHES USUARIOS [42000-232]
+2025-12-06 16:06:18.813812-05:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * FROM FOTOS MATCHES [*]USUARIOS"
+Syntax error in SQL statement "SELECT * FROM FOTOS MATCHES [*]USUARIOS"; SQL statement:
+SELECT * FROM FOTOS MATCHES USUARIOS [42000-232]

@@ -1,42 +1,54 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package udistrital.avanzada.TinderBackend.model;
 
-import lombok.Data;
+import udistrital.avanzada.TinderBackend.model.Usuario;
 import jakarta.persistence.*;
-import lombok.NoArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 /**
+ * 
+ * @author Sofia
+ * @version 1.2
+ * @since 6/12/2025
+ * 
+ * Entidad que representa un match entre dos usuarios.
  *
- * @author sarit
+ * <p>
+ * Se genera cuando dos usuarios se han dado LIKE o SUPERLIKE mutuamente.
+ * </p>
  */
-@Data
-@NoArgsConstructor
+@Getter
+@Setter
 @Entity
 @Table(name = "matches")
 public class Match {
 
+    /**
+     * Identificador único del match.
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Usuario que da el like primero
+    /**
+     * Primer usuario que forma parte del match.
+     */
     @ManyToOne
     @JoinColumn(name = "usuario1_id", nullable = false)
     private Usuario usuario1;
 
-    // Usuario que devuelve el like (y se genera el match)
+    /**
+     * Segundo usuario que forma parte del match.
+     */
     @ManyToOne
     @JoinColumn(name = "usuario2_id", nullable = false)
     private Usuario usuario2;
 
-    // Fecha en que ocurrió el match
+    /**
+     * Fecha y hora en que se produjo el match.
+     */
+    @Column(nullable = false)
     private LocalDateTime fechaMatch;
-
-    // Estado del match (por si quieren "deshacer" después)
-    private boolean activo = true;
 }

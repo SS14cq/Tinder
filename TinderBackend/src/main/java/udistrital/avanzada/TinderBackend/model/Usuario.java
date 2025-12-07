@@ -1,52 +1,78 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package udistrital.avanzada.TinderBackend.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import java.time.LocalDate;
-import java.util.HashSet;
-import java.util.Set;
+import jakarta.validation.constraints.Pattern;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
+ * 
+ * @author Sofia
+ * @version 1.3
+ * @since 6/12/2025
+ * 
+ * Entidad que representa a un usuario registrado en la red social Tinder UD.
  *
- * @author sarit
+ * <p>
+ * Hereda atributos genéricos de {@link Persona} y añade información
+ * específica como nickname, contraseña y datos de perfil.
+ * </p>
  */
-@Data
-@NoArgsConstructor
+@Getter
+@Setter
 @Entity
-@Inheritance(strategy = InheritanceType.JOINED)
 @Table(name = "usuarios")
+@Inheritance(strategy = InheritanceType.JOINED)
 public class Usuario extends Persona {
 
-    @Column(unique = true, nullable = false)
-    @NotBlank(message = "El apodo es obligatorio")
-    private String apodo;          // nickname del usuario
+    /**
+     * Alias o identificador público del usuario dentro de la red social.
+     */
+    @NotBlank
+    @Column(nullable = false, unique = true)
+    private String nickname;
 
-    @Column(unique = true, nullable = false)
-    @Email(message = "Debe ser un correo válido")
-    @NotBlank(message = "El correo electrónico es obligatorio")
-    private String correo;         // correo del usuario
+    /**
+     * Contraseña del usuario, almacenada en la base de datos en formato cifrado.
+     *
+     * <p>
+     * La validación garantiza que contenga al menos una mayúscula,
+     * una minúscula, un número, un carácter especial y longitud mínima de 8.
+     * </p>
+     */
+    @NotBlank
+    @Pattern(
+            regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^\\w\\s]).{8,}$",
+            message = "La contraseña debe tener al menos 8 caracteres, con mayúscula, minúscula, número y caracter especial"
+    )
+    @Column(nullable = false)
+    private String password;
 
-    @NotBlank(message = "La contraseña es obligatoria")
-    private String contraseña;     // password
+    /**
+     * Correo electrónico asociado a la cuenta, utilizado para envío de notificaciones.
+     */
+    @Email
+    @NotBlank
+    @Column(nullable = false, unique = true)
+    private String email;
 
-    private LocalDate fechaRegistro;
+    /**
+     * Edad declarada por el usuario.
+     */
+    @Column
+    private Integer edad;
 
-    // FOTOS DEL USUARIO
-    @OneToMany(mappedBy = "propietario", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Foto> fotos = new HashSet<>();
+    /**
+     * Género del usuario (por ejemplo: M, F, OTRO).
+     */
+    @Column
+    private String genero;
 
-    // MATCHES DONDE EL USUARIO ES USUARIO1
-    @OneToMany(mappedBy = "usuario1")
-    private Set<Match> matchesIniciados = new HashSet<>();
-
-    // MATCHES DONDE EL USUARIO ES USUARIO2
-    @OneToMany(mappedBy = "usuario2")
-    private Set<Match> matchesRecibidos = new HashSet<>();
+    /**
+     * Breve descripción o biografía del usuario.
+     */
+    @Column(length = 500)
+    private String descripcion;
 }

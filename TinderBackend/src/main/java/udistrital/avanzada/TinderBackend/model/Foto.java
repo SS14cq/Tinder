@@ -1,32 +1,49 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package udistrital.avanzada.TinderBackend.model;
 
-/**
- *
- * @author sarit
- */
-import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
-@Data
-@NoArgsConstructor
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalDateTime;
+import udistrital.avanzada.TinderBackend.model.Usuario;
+
+/**
+ * 
+ * @author Sofia
+ * @version 1.2
+ * @since 6/12/2025
+ * 
+ * Entidad que representa una foto asociada al perfil de un usuario.
+ */
+@Getter
+@Setter
 @Entity
 @Table(name = "fotos")
 public class Foto {
 
+    /**
+     * Identificador único de la foto.
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "La URL de la foto es obligatoria")
+    /**
+     * URL o ruta de acceso a la imagen almacenada.
+     */
+    @Column(nullable = false)
     private String url;
 
-    // Relación con Usuario (muchas fotos -> un usuario)
+    /**
+     * Fecha y hora en que la foto fue registrada en el sistema.
+     */
+    @Column(nullable = false)
+    private LocalDateTime fechaPublicacion;
+
+    /**
+     * Usuario propietario de la foto.
+     */
     @ManyToOne
     @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario propietario;
