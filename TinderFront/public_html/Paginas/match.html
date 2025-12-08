@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matches - Tinder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #FAFAFA;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: transparent;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #F5F5F5;
+        }
+
+        .back-btn .material-icons {
+            color: #FE3C72;
+            font-size: 24px;
+        }
+
+        h1 {
+            color: #424242;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #E0E0E0;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+            color: #757575;
+            font-size: 14px;
+        }
+
+        .filter-btn:hover {
+            border-color: #FE3C72;
+            color: #FE3C72;
+        }
+
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        .stats-container {
+            background: linear-gradient(135deg, #FE3C72, #FF655B);
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(254, 60, 114, 0.3);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .section-title {
+            color: #424242;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .material-icons {
+            color: #FE3C72;
+        }
+
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .match-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .match-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .match-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .match-info {
+            padding: 12px;
+        }
+
+        .match-name {
+            font-weight: 600;
+            color: #424242;
+            font-size: 15px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .match-name .material-icons {
+            font-size: 16px;
+            color: #2196F3;
+        }
+
+        .match-details {
+            color: #757575;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .match-details .material-icons {
+            font-size: 14px;
+        }
+
+        .new-match-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #4CAF50;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(76, 175, 80, 0.4);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state .material-icons {
+            font-size: 100px;
+            color: #E0E0E0;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: #424242;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #757575;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FE3C72, #FF655B);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(254, 60, 114, 0.4);
+        }
+
+        .loading-container {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #F5F5F5;
+            border-top-color: #FE3C72;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: rgba(244, 67, 54, 0.9);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .match-card:hover .delete-btn {
+            opacity: 1;
+        }
+
+        .delete-btn .material-icons {
+            color: white;
+            font-size: 20px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #9E9E9E;
+            transition: all 0.3s ease;
+            padding: 5px 20px;
+            border-radius: 10px;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: #FE3C72;
+            background: #FFF5F7;
+        }
+
+        .nav-item .material-icons {
+            font-size: 28px;
+            margin-bottom: 3px;
+        }
+
+        .nav-item span {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 600px) {
+            .matches-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 10px;
+            }
+
+            .match-image {
+                height: 150px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .stat-item h3 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <button class="back-btn" onclick="window.location.href='home.html'">
+                <span class="material-icons">arrow_back</span>
+            </button>
+            <h1>Matches</h1>
+        </div>
+        <button class="filter-btn">
+            <span class="material-icons">filter_list</span>
+            <span>Filtrar</span>
+        </button>
+    </div>
+
+    <div class="main-container">
+        <!-- Stats -->
+        <div class="stats-container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3 id="totalMatches">0</h3>
+                    <p>Matches</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="totalLikes">0</h3>
+                    <p>Likes dados</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="superLikes">0</h3>
+                    <p>Super Likes</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div id="loadingContainer" class="loading-container">
+            <div class="spinner"></div>
+            <p style="color: #757575;">Cargando matches...</p>
+        </div>
+
+        <!-- Matches Grid -->
+        <div id="matchesContainer" style="display: none;">
+            <div class="section-title">
+                <span class="material-icons">favorite</span>
+                <span>Tus Matches</span>
+            </div>
+            <div class="matches-grid" id="matchesGrid">
+                <!-- Matches will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <span class="material-icons">favorite_border</span>
+            <h3>Aún no tienes matches</h3>
+            <p>Empieza a dar like a los perfiles que te gusten</p>
+            <button class="btn-primary" onclick="window.location.href='home.html'">
+                <span class="material-icons">local_fire_department</span>
+                Explorar Perfiles
+            </button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <a href="home.html" class="nav-item">
+            <span class="material-icons">local_fire_department</span>
+            <span>Descubre</span>
+        </a>
+        <a href="matches.html" class="nav-item active">
+            <span class="material-icons">favorite</span>
+            <span>Matches</span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <span class="material-icons">person</span>
+            <span>Perfil</span>
+        </a>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8080/api';
+        let currentUserId = localStorage.getItem('userId');
+        let matches = [];
+
+        // Verificar autenticación
+        if (!currentUserId) {
+            window.location.href = '../index.html';
+        }
+
+        // Cargar matches al iniciar
+        window.addEventListener('load', function() {
+            loadMatches();
+            loadStats();
+        });
+
+        // Cargar matches
+        async function loadMatches() {
+            try {
+                document.getElementById('loadingContainer').style.display = 'block';
+                document.getElementById('matchesContainer').style.display = 'none';
+                document.getElementById('emptyState').style.display = 'none';
+
+                const response = await fetch(`${API_URL}/matches/${currentUserId}`);
+                
+                if (response.ok) {
+                    matches = await response.json();
+                    
+                    if (matches.length > 0) {
+                        renderMatches();
+                        document.getElementById('matchesContainer').style.display = 'block';
+                    } else {
+                        document.getElementById('emptyState').style.display = 'block';
+                    }
+                } else {
+                    console.error('Error al cargar matches');
+                    document.getElementById('emptyState').style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('emptyState').style.display = 'block';
+            } finally {
+                document.getElementById('loadingContainer').style.display = 'none';
+            }
+        }
+
+        // Renderizar matches
+        function renderMatches() {
+            const grid = document.getElementById('matchesGrid');
+            grid.innerHTML = '';
+
+            matches.forEach(match => {
+                const card = createMatchCard(match);
+                grid.appendChild(card);
+            });
+        }
+
+        // Crear tarjeta de match
+        function createMatchCard(match) {
+            const card = document.createElement('div');
+            card.className = 'match-card';
+            card.onclick = () => viewMatchProfile(match);
+
+            const imageUrl = match.fotos && match.fotos.length > 0 
+                ? match.fotos[0].url 
+                : `https://ui-avatars.com/api/?name=${encodeURIComponent(match.nombre)}&size=300&background=FF655B&color=fff`;
+
+            const isNew = checkIfNew(match.fechaMatch);
+
+            card.innerHTML = `
+                ${isNew ? '<div class="new-match-badge">NUEVO</div>' : ''}
+                <button class="delete-btn" onclick="event.stopPropagation(); deleteMatch(${match.id})">
+                    <span class="material-icons">close</span>
+                </button>
+                <img src="${imageUrl}" alt="${match.nombre}" class="match-image">
+                <div class="match-info">
+                    <div class="match-name">
+                        ${match.nombre}
+                        ${match.verificado ? '<span class="material-icons">verified</span>' : ''}
+                    </div>
+                    <div class="match-details">
+                        <span class="material-icons">location_on</span>
+                        <span>${match.ciudad}</span>
+                    </div>
+                </div>
+            `;
+
+            return card;
+        }
+
+        // Verificar si el match es nuevo (últimas 24 horas)
+        function checkIfNew(fechaMatch) {
+            const matchDate = new Date(fechaMatch);
+            const now = new Date();
+            const diffHours = (now - matchDate) / (1000 * 60 * 60);
+            return diffHours < 24;
+        }
+
+        // Ver perfil del match
+        function viewMatchProfile(match) {
+            alert(`Perfil de ${match.nombre}\nEdad: ${match.edad}\nCiudad: ${match.ciudad}\n\n${match.descripcion || 'Sin descripción'}`);
+        }
+
+        // Eliminar match
+        async function deleteMatch(matchId) {
+            if (!confirm('¿Estás seguro de que quieres eliminar este match?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/matches/${matchId}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    matches = matches.filter(m => m.id !== matchId);
+                    
+                    if (matches.length > 0) {
+                        renderMatches();
+                    } else {
+                        document.getElementById('matchesContainer').style.display = 'none';
+                        document.getElementById('emptyState').style.display = 'block';
+                    }
+
+                    loadStats();
+                } else {
+                    alert('Error al eliminar el match');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error de conexión');
+            }
+        }
+
+        // Cargar estadísticas
+        async function loadStats() {
+            try {
+                // Cargar matches totales
+                const matchesResponse = await fetch(`${API_URL}/matches/${currentUserId}`);
+                if (matchesResponse.ok) {
+                    const matchesData = await matchesResponse.json();
+                    document.getElementById('totalMatches').textContent = matchesData.length;
+                }
+
+                // Cargar estadísticas de swipes
+                const swipesResponse = await fetch(`${API_URL}/swipes/stats/${currentUserId}`);
+                if (swipesResponse.ok) {
+                    const swipesData = await swipesResponse.json();
+                    document.getElementById('totalLikes').textContent = swipesData.totalLikes || 0;
+                    document.getElementById('superLikes').textContent = swipesData.totalSuperLikes || 0;
+                }
+            } catch (error) {
+                console.error('Error al cargar estadísticas:', error);
+            }
+        }
+    </script>
+</body>
+</html>

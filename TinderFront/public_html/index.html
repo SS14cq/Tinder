@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinder - Encuentra tu Match</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #FE3C72 0%, #FF655B 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #FE3C72, #FF655B);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .logo span {
+            color: white;
+            font-size: 48px;
+        }
+
+        h1 {
+            color: #424242;
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #757575;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            color: #424242;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper .material-icons {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9E9E9E;
+            font-size: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #E0E0E0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #FE3C72;
+            box-shadow: 0 0 0 3px rgba(254, 60, 114, 0.1);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #9E9E9E;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FE3C72, #FF655B);
+            color: white;
+            box-shadow: 0 4px 15px rgba(254, 60, 114, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(254, 60, 114, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #FE3C72;
+            border: 2px solid #FE3C72;
+        }
+
+        .btn-secondary:hover {
+            background: #FFF5F7;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            color: #9E9E9E;
+            font-size: 14px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #E0E0E0;
+        }
+
+        .divider span {
+            padding: 0 15px;
+        }
+
+        .error-message {
+            background: #FFEBEE;
+            color: #C62828;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-message {
+            background: #E8F5E9;
+            color: #2E7D32;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            animation: slideDown 0.3s ease;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #757575;
+            font-size: 14px;
+        }
+
+        .footer-text a {
+            color: #FE3C72;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+
+        .loading {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+
+            .login-card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="login-card">
+            <div class="logo-container">
+                <div class="logo">
+                    <span class="material-icons">local_fire_department</span>
+                </div>
+                <h1>Tinder</h1>
+                <p class="subtitle">Encuentra tu match perfecto</p>
+            </div>
+
+            <div id="errorMessage" class="error-message">
+                <span class="material-icons">error_outline</span>
+                <span id="errorText"></span>
+            </div>
+
+            <div id="successMessage" class="success-message">
+                <span class="material-icons">check_circle_outline</span>
+                <span id="successText"></span>
+            </div>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">Usuario o Email</label>
+                    <div class="input-wrapper">
+                        <span class="material-icons">person_outline</span>
+                        <input type="text" id="username" name="username" placeholder="Ingresa tu usuario" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Contraseña</label>
+                    <div class="input-wrapper">
+                        <span class="material-icons">lock_outline</span>
+                        <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña" required>
+                        <span class="material-icons password-toggle" id="togglePassword">visibility_off</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <span id="loginText">Iniciar Sesión</span>
+                    <div class="loading" id="loginLoading"></div>
+                </button>
+
+                <div class="divider">
+                    <span>o</span>
+                </div>
+
+                <button type="button" class="btn btn-secondary" id="registerBtn">
+                    <span class="material-icons">person_add</span>
+                    Crear cuenta nueva
+                </button>
+            </form>
+
+            <p class="footer-text">
+                ¿Problemas para iniciar sesión? <a href="#" id="helpLink">Obtener ayuda</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Configuración de la API
+        const API_URL = 'http://localhost:8080/api';
+
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.textContent = type === 'password' ? 'visibility_off' : 'visibility';
+        });
+
+        // Mostrar mensaje de error
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            errorText.textContent = message;
+            errorDiv.style.display = 'flex';
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Mostrar mensaje de éxito
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            const successText = document.getElementById('successText');
+            successText.textContent = message;
+            successDiv.style.display = 'flex';
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Manejar el login
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            // Validaciones básicas
+            if (!username || !password) {
+                showError('Por favor completa todos los campos');
+                return;
+            }
+
+            // Mostrar loading
+            const loginText = document.getElementById('loginText');
+            const loginLoading = document.getElementById('loginLoading');
+            loginText.style.display = 'none';
+            loginLoading.style.display = 'block';
+
+            try {
+                // Llamada asíncrona al backend
+                const response = await fetch(`${API_URL}/usuarios/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        nickname: username,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Guardar información del usuario en localStorage
+                    localStorage.setItem('userId', data.id);
+                    localStorage.setItem('userNickname', data.nickname);
+                    localStorage.setItem('token', data.token || 'temp-token');
+                    
+                    showSuccess('¡Inicio de sesión exitoso!');
+                    
+                    // Redirigir a la página principal
+                    setTimeout(() => {
+                        window.location.href = 'pages/home.html';
+                    }, 1000);
+                } else {
+                    showError(data.message || 'Usuario o contraseña incorrectos');
+                }
+            } catch (error) {
+                console.error('Error al iniciar sesión:', error);
+                showError('Error de conexión. Por favor intenta de nuevo.');
+            } finally {
+                // Ocultar loading
+                loginText.style.display = 'inline';
+                loginLoading.style.display = 'none';
+            }
+        });
+
+        // Ir a registro
+        document.getElementById('registerBtn').addEventListener('click', function() {
+            window.location.href = 'pages/register.html';
+        });
+
+        // Help link
+        document.getElementById('helpLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            showError('Contacta al administrador: admin@tinder.com');
+        });
+
+        // Verificar si ya hay sesión activa
+        window.addEventListener('load', function() {
+            const userId = localStorage.getItem('userId');
+            if (userId) {
+                window.location.href = 'pages/home.html';
+            }
+        });
+    </script>
+</body>
+</html>
