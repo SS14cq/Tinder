@@ -1,919 +1,1012 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Perfil - Tinder</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Roboto', sans-serif;
-            background: #FAFAFA;
-            min-height: 100vh;
-        }
-
-        .header {
-            background: white;
-            padding: 15px 20px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        h1 {
-            color: #424242;
-            font-size: 24px;
-            font-weight: 700;
-        }
-
-        .logout-btn {
-            padding: 8px 20px;
-            border: 2px solid #F44336;
-            background: white;
-            border-radius: 20px;
-            color: #F44336;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            transition: all 0.3s ease;
-            font-size: 14px;
-            font-weight: 500;
-        }
-
-        .logout-btn:hover {
-            background: #F44336;
-            color: white;
-        }
-
-        .main-container {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 20px;
-            padding-bottom: 100px;
-        }
-
-        .profile-header {
-            background: white;
-            border-radius: 20px;
-            padding: 30px;
-            text-align: center;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-        }
-
-        .profile-photo-container {
-            position: relative;
-            width: 150px;
-            height: 150px;
-            margin: 0 auto 20px;
-        }
-
-        .profile-photo {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid #FE3C72;
-            box-shadow: 0 4px 15px rgba(254, 60, 114, 0.3);
-        }
-
-        .edit-photo-btn {
-            position: absolute;
-            bottom: 5px;
-            right: 5px;
-            width: 45px;
-            height: 45px;
-            border: none;
-            background: #FE3C72;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 10px rgba(254, 60, 114, 0.5);
-            transition: all 0.3s ease;
-        }
-
-        .edit-photo-btn:hover {
-            transform: scale(1.1);
-        }
-
-        .edit-photo-btn .material-icons {
-            color: white;
-            font-size: 24px;
-        }
-
-        .profile-name-section {
-            margin-bottom: 15px;
-        }
-
-        .profile-name-section h2 {
-            color: #424242;
-            font-size: 28px;
-            margin-bottom: 5px;
-        }
-
-        .profile-name-section p {
-            color: #757575;
-            font-size: 16px;
-        }
-
-        .verification-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: #E3F2FD;
-            color: #2196F3;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 500;
-            margin-top: 10px;
-        }
-
-        .section {
-            background: white;
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .section-title {
-            color: #424242;
-            font-size: 18px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .section-title .material-icons {
-            color: #FE3C72;
-        }
-
-        .edit-btn {
-            border: none;
-            background: transparent;
-            cursor: pointer;
-            color: #FE3C72;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .edit-btn:hover {
-            opacity: 0.7;
-        }
-
-        .info-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid #F5F5F5;
-        }
-
-        .info-item:last-child {
-            border-bottom: none;
-        }
-
-        .info-label {
-            color: #757575;
-            font-size: 14px;
-        }
-
-        .info-value {
-            color: #424242;
-            font-size: 14px;
-            font-weight: 500;
-        }
-
-        .photos-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-        }
-
-        .photo-item {
-            position: relative;
-            aspect-ratio: 1;
-            border-radius: 10px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .photo-item:hover {
-            transform: scale(1.05);
-        }
-
-        .photo-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .add-photo {
-            background: #F5F5F5;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 5px;
-            color: #9E9E9E;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .add-photo:hover {
-            background: #EEEEEE;
-            color: #FE3C72;
-        }
-
-        .add-photo .material-icons {
-            font-size: 32px;
-        }
-
-        .delete-photo-btn {
-            position: absolute;
-            top: 5px;
-            right: 5px;
-            width: 28px;
-            height: 28px;
-            border: none;
-            background: rgba(244, 67, 54, 0.9);
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: all 0.3s ease;
-        }
-
-        .photo-item:hover .delete-photo-btn {
-            opacity: 1;
-        }
-
-        .delete-photo-btn .material-icons {
-            color: white;
-            font-size: 18px;
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .modal-content {
-            background: white;
-            border-radius: 20px;
-            padding: 30px;
-            max-width: 500px;
-            width: 90%;
-            max-height: 80vh;
-            overflow-y: auto;
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .modal-header h3 {
-            color: #424242;
-            font-size: 22px;
-        }
-
-        .close-modal {
-            border: none;
-            background: transparent;
-            cursor: pointer;
-            color: #757575;
-        }
-
-        .close-modal .material-icons {
-            font-size: 28px;
-        }
-
-        .input-group {
-            margin-bottom: 20px;
-        }
-
-        .input-group label {
-            display: block;
-            color: #424242;
-            font-size: 14px;
-            font-weight: 500;
-            margin-bottom: 8px;
-        }
-
-        input, select, textarea {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #E0E0E0;
-            border-radius: 10px;
-            font-size: 16px;
-            font-family: 'Roboto', sans-serif;
-            transition: all 0.3s ease;
-        }
-
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: #FE3C72;
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
-
-        .btn-save {
-            width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #FE3C72, #FF655B);
-            color: white;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .btn-save:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(254, 60, 114, 0.4);
-        }
-
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: white;
-            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 0;
-            z-index: 100;
-        }
-
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-decoration: none;
-            color: #9E9E9E;
-            transition: all 0.3s ease;
-            padding: 5px 20px;
-            border-radius: 10px;
-        }
-
-        .nav-item:hover, .nav-item.active {
-            color: #FE3C72;
-            background: #FFF5F7;
-        }
-
-        .nav-item .material-icons {
-            font-size: 28px;
-            margin-bottom: 3px;
-        }
-
-        .nav-item span {
-            font-size: 12px;
-            font-weight: 500;
-        }
-
-        .success-message {
-            background: #E8F5E9;
-            color: #2E7D32;
-            padding: 12px 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            display: none;
-            align-items: center;
-            gap: 10px;
-            font-size: 14px;
-            animation: slideDown 0.3s ease;
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Mi Perfil - Tinder</title>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
             }
-            to {
-                opacity: 1;
-                transform: translateY(0);
+
+            body {
+                font-family: 'Roboto', sans-serif;
+                background: #FAFAFA;
+                min-height: 100vh;
             }
-        }
 
-        input[type="file"] {
-            display: none;
-        }
+            .header {
+                background: white;
+                padding: 15px 20px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
 
-        @media (max-width: 600px) {
+            h1 {
+                color: #424242;
+                font-size: 24px;
+                font-weight: 700;
+            }
+
+            .logout-btn {
+                padding: 8px 20px;
+                border: 2px solid #F44336;
+                background: white;
+                border-radius: 20px;
+                color: #F44336;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                transition: all 0.3s ease;
+                font-size: 14px;
+                font-weight: 500;
+            }
+
+            .logout-btn:hover {
+                background: #F44336;
+                color: white;
+            }
+
+            .main-container {
+                max-width: 600px;
+                margin: 0 auto;
+                padding: 20px;
+                padding-bottom: 100px;
+            }
+
+            .profile-header {
+                background: white;
+                border-radius: 20px;
+                padding: 30px;
+                text-align: center;
+                margin-bottom: 20px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            }
+
+            .profile-photo-container {
+                position: relative;
+                width: 150px;
+                height: 150px;
+                margin: 0 auto 20px;
+            }
+
+            .profile-photo {
+                width: 150px;
+                height: 150px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 5px solid #FE3C72;
+                box-shadow: 0 4px 15px rgba(254, 60, 114, 0.3);
+            }
+
+            .edit-photo-btn {
+                position: absolute;
+                bottom: 5px;
+                right: 5px;
+                width: 45px;
+                height: 45px;
+                border: none;
+                background: #FE3C72;
+                border-radius: 50%;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 2px 10px rgba(254, 60, 114, 0.5);
+                transition: all 0.3s ease;
+            }
+
+            .edit-photo-btn:hover {
+                transform: scale(1.1);
+            }
+
+            .edit-photo-btn .material-icons {
+                color: white;
+                font-size: 24px;
+            }
+
+            .profile-name-section {
+                margin-bottom: 15px;
+            }
+
+            .profile-name-section h2 {
+                color: #424242;
+                font-size: 28px;
+                margin-bottom: 5px;
+            }
+
+            .profile-name-section p {
+                color: #757575;
+                font-size: 16px;
+            }
+
+            .verification-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                background: #E3F2FD;
+                color: #2196F3;
+                padding: 8px 16px;
+                border-radius: 20px;
+                font-size: 14px;
+                font-weight: 500;
+                margin-top: 10px;
+            }
+
+            .section {
+                background: white;
+                border-radius: 15px;
+                padding: 20px;
+                margin-bottom: 15px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            }
+
+            .section-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 15px;
+            }
+
+            .section-title {
+                color: #424242;
+                font-size: 18px;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .section-title .material-icons {
+                color: #FE3C72;
+            }
+
+            .edit-btn {
+                border: none;
+                background: transparent;
+                cursor: pointer;
+                color: #FE3C72;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                font-size: 14px;
+                font-weight: 500;
+                transition: all 0.3s ease;
+            }
+
+            .edit-btn:hover {
+                opacity: 0.7;
+            }
+
+            .info-item {
+                display: flex;
+                justify-content: space-between;
+                padding: 12px 0;
+                border-bottom: 1px solid #F5F5F5;
+            }
+
+            .info-item:last-child {
+                border-bottom: none;
+            }
+
+            .info-label {
+                color: #757575;
+                font-size: 14px;
+            }
+
+            .info-value {
+                color: #424242;
+                font-size: 14px;
+                font-weight: 500;
+            }
+
             .photos-grid {
-                grid-template-columns: repeat(2, 1fr);
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
             }
-        }
-    </style>
-</head>
-<body>
-    <div class="header">
-        <h1>Mi Perfil</h1>
-        <button class="logout-btn" onclick="logout()">
-            <span class="material-icons">logout</span>
-            Cerrar Sesión
-        </button>
-    </div>
 
-    <div class="main-container">
-        <div id="successMessage" class="success-message">
-            <span class="material-icons">check_circle</span>
-            <span id="successText"></span>
-        </div>
+            .photo-item {
+                position: relative;
+                aspect-ratio: 1;
+                border-radius: 10px;
+                overflow: hidden;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
 
-        <!-- Profile Header -->
-        <div class="profile-header">
-            <div class="profile-photo-container">
-                <img id="profilePhoto" class="profile-photo" src="" alt="Foto de perfil">
-                <button class="edit-photo-btn" onclick="document.getElementById('photoInput').click()">
-                    <span class="material-icons">photo_camera</span>
-                </button>
-                <input type="file" id="photoInput" accept="image/*" onchange="uploadPhoto(this)">
-            </div>
-            <div class="profile-name-section">
-                <h2 id="profileName">Cargando...</h2>
-                <p id="profileNickname">@usuario</p>
-                <div class="verification-badge">
-                    <span class="material-icons">verified</span>
-                    <span>Cuenta Verificada</span>
-                </div>
-            </div>
-        </div>
+            .photo-item:hover {
+                transform: scale(1.05);
+            }
 
-        <!-- Personal Info -->
-        <div class="section">
-            <div class="section-header">
-                <div class="section-title">
-                    <span class="material-icons">person</span>
-                    <span>Información Personal</span>
-                </div>
-                <button class="edit-btn" onclick="openEditModal()">
-                    <span class="material-icons">edit</span>
-                    Editar
-                </button>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Nombre</span>
-                <span class="info-value" id="infoNombre">-</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Edad</span>
-                <span class="info-value" id="infoEdad">-</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Género</span>
-                <span class="info-value" id="infoGenero">-</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Ciudad</span>
-                <span class="info-value" id="infoCiudad">-</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Email</span>
-                <span class="info-value" id="infoEmail">-</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Descripción</span>
-                <span class="info-value" id="infoDescripcion">-</span>
-            </div>
-        </div>
+            .photo-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
 
-        <!-- Photos -->
-        <div class="section">
-            <div class="section-header">
-                <div class="section-title">
-                    <span class="material-icons">photo_library</span>
-                    <span>Mis Fotos</span>
-                </div>
-            </div>
-            <div class="photos-grid" id="photosGrid">
-                <div class="photo-item add-photo" onclick="document.getElementById('addPhotoInput').click()">
-                    <span class="material-icons">add</span>
-                    <span style="font-size: 12px;">Agregar</span>
-                </div>
-                <input type="file" id="addPhotoInput" accept="image/*" onchange="addPhoto(this)">
-            </div>
-        </div>
+            .add-photo {
+                background: #F5F5F5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                gap: 5px;
+                color: #9E9E9E;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
 
-        <!-- Preferences -->
-        <div class="section">
-            <div class="section-header">
-                <div class="section-title">
-                    <span class="material-icons">tune</span>
-                    <span>Preferencias</span>
-                </div>
-                <button class="edit-btn" onclick="openPreferencesModal()">
-                    <span class="material-icons">edit</span>
-                    Editar
-                </button>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Interesado en</span>
-                <span class="info-value" id="prefInteres">-</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Rango de edad</span>
-                <span class="info-value" id="prefEdad">-</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Distancia máxima</span>
-                <span class="info-value" id="prefDistancia">-</span>
-            </div>
-        </div>
-    </div>
+            .add-photo:hover {
+                background: #EEEEEE;
+                color: #FE3C72;
+            }
 
-    <!-- Edit Profile Modal -->
-    <div id="editModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Editar Perfil</h3>
-                <button class="close-modal" onclick="closeEditModal()">
-                    <span class="material-icons">close</span>
-                </button>
-            </div>
-            <form id="editForm">
-                <div class="input-group">
-                    <label>Nombre</label>
-                    <input type="text" id="editNombre" required>
-                </div>
-                <div class="input-group">
-                    <label>Edad</label>
-                    <input type="number" id="editEdad" min="18" max="100" required>
-                </div>
-                <div class="input-group">
-                    <label>Género</label>
-                    <select id="editGenero" required>
-                        <option value="MASCULINO">Masculino</option>
-                        <option value="FEMENINO">Femenino</option>
-                        <option value="OTRO">Otro</option>
-                    </select>
-                </div>
-                <div class="input-group">
-                    <label>Ciudad</label>
-                    <input type="text" id="editCiudad" required>
-                </div>
-                <div class="input-group">
-                    <label>Descripción</label>
-                    <textarea id="editDescripcion" placeholder="Cuéntanos sobre ti..."></textarea>
-                </div>
-                <button type="submit" class="btn-save">Guardar Cambios</button>
-            </form>
-        </div>
-    </div>
+            .add-photo .material-icons {
+                font-size: 32px;
+            }
 
-    <!-- Preferences Modal -->
-    <div id="preferencesModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Editar Preferencias</h3>
-                <button class="close-modal" onclick="closePreferencesModal()">
-                    <span class="material-icons">close</span>
-                </button>
-            </div>
-            <form id="preferencesForm">
-                <div class="input-group">
-                    <label>Interesado en</label>
-                    <select id="editInteres" required>
-                        <option value="MASCULINO">Hombres</option>
-                        <option value="FEMENINO">Mujeres</option>
-                        <option value="TODOS">Todos</option>
-                    </select>
-                </div>
-                <div class="input-group">
-                    <label>Edad Mínima</label>
-                    <input type="number" id="editEdadMin" min="18" max="100" required>
-                </div>
-                <div class="input-group">
-                    <label>Edad Máxima</label>
-                    <input type="number" id="editEdadMax" min="18" max="100" required>
-                </div>
-                <div class="input-group">
-                    <label>Distancia Máxima (km)</label>
-                    <input type="number" id="editDistancia" min="1" max="500" required>
-                </div>
-                <button type="submit" class="btn-save">Guardar Preferencias</button>
-            </form>
-        </div>
-    </div>
+            .delete-photo-btn {
+                position: absolute;
+                top: 5px;
+                right: 5px;
+                width: 28px;
+                height: 28px;
+                border: none;
+                background: rgba(244, 67, 54, 0.9);
+                border-radius: 50%;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                opacity: 0;
+                transition: all 0.3s ease;
+            }
 
-    <!-- Bottom Navigation -->
-    <div class="bottom-nav">
-        <a href="home.html" class="nav-item">
-            <span class="material-icons">local_fire_department</span>
-            <span>Descubre</span>
-        </a>
-        <a href="matches.html" class="nav-item">
-            <span class="material-icons">favorite</span>
-            <span>Matches</span>
-        </a>
-        <a href="profile.html" class="nav-item active">
-            <span class="material-icons">person</span>
-            <span>Perfil</span>
-        </a>
-    </div>
+            .photo-item:hover .delete-photo-btn {
+                opacity: 1;
+            }
 
-    <script>
-        const API_URL = 'http://localhost:8080/api';
-        let currentUserId = localStorage.getItem('userId');
-        let userData = {};
-        let preferencesData = {};
-        let photos = [];
+            .delete-photo-btn .material-icons {
+                color: white;
+                font-size: 18px;
+            }
 
-        // Verificar autenticación
-        if (!currentUserId) {
-            window.location.href = '../index.html';
-        }
+            .modal {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.7);
+                z-index: 1000;
+                justify-content: center;
+                align-items: center;
+            }
 
-        // Cargar datos al iniciar
-        window.addEventListener('load', function() {
-            loadUserProfile();
-            loadPreferences();
-            loadPhotos();
-        });
+            .modal-content {
+                background: white;
+                border-radius: 20px;
+                padding: 30px;
+                max-width: 500px;
+                width: 90%;
+                max-height: 80vh;
+                overflow-y: auto;
+            }
 
-        // Cargar perfil del usuario
-        async function loadUserProfile() {
-            try {
-                const response = await fetch(`${API_URL}/usuarios/${currentUserId}`);
-                
-                if (response.ok) {
-                    userData = await response.json();
-                    displayUserProfile();
-                } else {
-                    console.error('Error al cargar perfil');
+            .modal-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+            }
+
+            .modal-header h3 {
+                color: #424242;
+                font-size: 22px;
+            }
+
+            .close-modal {
+                border: none;
+                background: transparent;
+                cursor: pointer;
+                color: #757575;
+            }
+
+            .close-modal .material-icons {
+                font-size: 28px;
+            }
+
+            .input-group {
+                margin-bottom: 20px;
+            }
+
+            .input-group label {
+                display: block;
+                color: #424242;
+                font-size: 14px;
+                font-weight: 500;
+                margin-bottom: 8px;
+            }
+
+            input, select, textarea {
+                width: 100%;
+                padding: 12px 15px;
+                border: 2px solid #E0E0E0;
+                border-radius: 10px;
+                font-size: 16px;
+                font-family: 'Roboto', sans-serif;
+                transition: all 0.3s ease;
+            }
+
+            input:focus, select:focus, textarea:focus {
+                outline: none;
+                border-color: #FE3C72;
+            }
+
+            textarea {
+                resize: vertical;
+                min-height: 100px;
+            }
+
+            .btn-save {
+                width: 100%;
+                padding: 15px;
+                border: none;
+                border-radius: 12px;
+                background: linear-gradient(135deg, #FE3C72, #FF655B);
+                color: white;
+                font-size: 16px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .btn-save:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(254, 60, 114, 0.4);
+            }
+
+            .bottom-nav {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                background: white;
+                box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+                display: flex;
+                justify-content: space-around;
+                padding: 10px 0;
+                z-index: 100;
+            }
+
+            .nav-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-decoration: none;
+                color: #9E9E9E;
+                transition: all 0.3s ease;
+                padding: 5px 20px;
+                border-radius: 10px;
+            }
+
+            .nav-item:hover, .nav-item.active {
+                color: #FE3C72;
+                background: #FFF5F7;
+            }
+
+            .nav-item .material-icons {
+                font-size: 28px;
+                margin-bottom: 3px;
+            }
+
+            .nav-item span {
+                font-size: 12px;
+                font-weight: 500;
+            }
+
+            .success-message {
+                background: #E8F5E9;
+                color: #2E7D32;
+                padding: 12px 15px;
+                border-radius: 8px;
+                margin-bottom: 20px;
+                display: none;
+                align-items: center;
+                gap: 10px;
+                font-size: 14px;
+                animation: slideDown 0.3s ease;
+            }
+
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
                 }
-            } catch (error) {
-                console.error('Error:', error);
-            }
-        }
-
-        // Mostrar datos del perfil
-        function displayUserProfile() {
-            document.getElementById('profileName').textContent = userData.nombre || 'Usuario';
-            document.getElementById('profileNickname').textContent = `@${userData.nickname}`;
-            document.getElementById('infoNombre').textContent = userData.nombre || '-';
-            document.getElementById('infoEdad').textContent = userData.edad || '-';
-            document.getElementById('infoGenero').textContent = userData.genero || '-';
-            document.getElementById('infoCiudad').textContent = userData.ciudad || '-';
-            document.getElementById('infoEmail').textContent = userData.email || '-';
-            document.getElementById('infoDescripcion').textContent = userData.descripcion || 'Sin descripción';
-
-            const photoUrl = userData.fotoPerfil || `https://ui-avatars.com/api/?name=${encodeURIComponent(userData.nombre)}&size=300&background=FE3C72&color=fff`;
-            document.getElementById('profilePhoto').src = photoUrl;
-        }
-
-        // Cargar preferencias
-        async function loadPreferences() {
-            try {
-                const response = await fetch(`${API_URL}/preferencias/usuario/${currentUserId}`);
-                
-                if (response.ok) {
-                    preferencesData = await response.json();
-                    displayPreferences();
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
                 }
-            } catch (error) {
-                console.error('Error:', error);
             }
-        }
 
-        // Mostrar preferencias
-        function displayPreferences() {
-            const interes = preferencesData.interesMostrar === 'MASCULINO' ? 'Hombres' : 
-                           preferencesData.interesMostrar === 'FEMENINO' ? 'Mujeres' : 'Todos';
-            document.getElementById('prefInteres').textContent = interes;
-            document.getElementById('prefEdad').textContent = `${preferencesData.edadMin || 18} - ${preferencesData.edadMax || 50} años`;
-            document.getElementById('prefDistancia').textContent = `${preferencesData.distanciaMaxima || 50} km`;
-        }
+            input[type="file"] {
+                display: none;
+            }
 
-        // Cargar fotos
-        async function loadPhotos() {
-            try {
-                const response = await fetch(`${API_URL}/fotos/usuario/${currentUserId}`);
-                
-                if (response.ok) {
-                    photos = await response.json();
-                    displayPhotos();
+            @media (max-width: 600px) {
+                .photos-grid {
+                    grid-template-columns: repeat(2, 1fr);
                 }
-            } catch (error) {
-                console.error('Error:', error);
             }
-        }
+        </style>
+        <script src="../js/utils.js" defer></script>
+        <script src="../js/config.js" defer></script>
+        <script src="../js/auth.js" defer></script>
+        <script src="../js/user.js" defer></script>
+        <script src="../js/profile.js" defer></script>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Mi Perfil</h1>
+            <button class="logout-btn" onclick="logout()">
+                <span class="material-icons">logout</span>
+                Cerrar Sesión
+            </button>
+        </div>
 
-        // Mostrar fotos
-        function displayPhotos() {
-            const grid = document.getElementById('photosGrid');
-            grid.innerHTML = `
-                <div class="photo-item add-photo" onclick="document.getElementById('addPhotoInput').click()">
-                    <span class="material-icons">add</span>
-                    <span style="font-size: 12px;">Agregar</span>
+        <div class="main-container">
+            <div id="successMessage" class="success-message">
+                <span class="material-icons">check_circle</span>
+                <span id="successText"></span>
+            </div>
+
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-photo-container">
+                    <img id="profilePhoto" class="profile-photo" src="" alt="Foto de perfil">
+                    <button class="edit-photo-btn" onclick="document.getElementById('photoInput').click()">
+                        <span class="material-icons">photo_camera</span>
+                    </button>
+                    <input type="file" id="photoInput" accept="image/*" onchange="uploadPhoto(this)">
                 </div>
-            `;
+                <div class="profile-name-section">
+                    <h2 id="profileName">Cargando...</h2>
+                    <p id="profileNickname">@usuario</p>
+                    <div class="verification-badge">
+                        <span class="material-icons">verified</span>
+                        <span>Cuenta Verificada</span>
+                    </div>
+                </div>
+            </div>
 
-            photos.forEach(photo => {
-                const photoItem = document.createElement('div');
-                photoItem.className = 'photo-item';
-                photoItem.innerHTML = `
-                    <img src="${photo.url}" alt="Foto">
-                    <button class="delete-photo-btn" onclick="deletePhoto(${photo.id})">
+            <!-- Personal Info -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <span class="material-icons">person</span>
+                        <span>Información Personal</span>
+                    </div>
+                    <button class="edit-btn" onclick="openEditModal()">
+                        <span class="material-icons">edit</span>
+                        Editar
+                    </button>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Nombre</span>
+                    <span class="info-value" id="infoNombre">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Edad</span>
+                    <span class="info-value" id="infoEdad">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Género</span>
+                    <span class="info-value" id="infoGenero">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Ciudad</span>
+                    <span class="info-value" id="infoCiudad">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Email</span>
+                    <span class="info-value" id="infoEmail">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Descripción</span>
+                    <span class="info-value" id="infoDescripcion">-</span>
+                </div>
+            </div>
+
+            <!-- Photos -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <span class="material-icons">photo_library</span>
+                        <span>Mis Fotos</span>
+                    </div>
+                </div>
+                <div class="photos-grid" id="photosGrid">
+                    <div class="photo-item add-photo" onclick="document.getElementById('addPhotoInput').click()">
+                        <span class="material-icons">add</span>
+                        <span style="font-size: 12px;">Agregar</span>
+                    </div>
+                    <input type="file" id="addPhotoInput" accept="image/*" onchange="addPhoto(this)">
+                </div>
+            </div>
+
+            <!-- Preferences -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <span class="material-icons">tune</span>
+                        <span>Preferencias</span>
+                    </div>
+                    <button class="edit-btn" onclick="openPreferencesModal()">
+                        <span class="material-icons">edit</span>
+                        Editar
+                    </button>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Interesado en</span>
+                    <span class="info-value" id="prefInteres">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Rango de edad</span>
+                    <span class="info-value" id="prefEdad">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Distancia máxima</span>
+                    <span class="info-value" id="prefDistancia">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Profile Modal -->
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Editar Perfil</h3>
+                    <button class="close-modal" onclick="closeEditModal()">
                         <span class="material-icons">close</span>
                     </button>
-                `;
-                grid.appendChild(photoItem);
+                </div>
+                <form id="editForm">
+                    <div class="input-group">
+                        <label>Nombre</label>
+                        <input type="text" id="editNombre" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Edad</label>
+                        <input type="number" id="editEdad" min="18" max="100" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Género</label>
+                        <select id="editGenero" required>
+                            <option value="MASCULINO">Masculino</option>
+                            <option value="FEMENINO">Femenino</option>
+                            <option value="OTRO">Otro</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Ciudad</label>
+                        <input type="text" id="editCiudad" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Descripción</label>
+                        <textarea id="editDescripcion" placeholder="Cuéntanos sobre ti..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-save">Guardar Cambios</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Preferences Modal -->
+        <div id="preferencesModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Editar Preferencias</h3>
+                    <button class="close-modal" onclick="closePreferencesModal()">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+                <form id="preferencesForm">
+                    <div class="input-group">
+                        <label>Interesado en</label>
+                        <select id="editInteres" required>
+                            <option value="MASCULINO">Hombres</option>
+                            <option value="FEMENINO">Mujeres</option>
+                            <option value="TODOS">Todos</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Edad Mínima</label>
+                        <input type="number" id="editEdadMin" min="18" max="100" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Edad Máxima</label>
+                        <input type="number" id="editEdadMax" min="18" max="100" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Distancia Máxima (km)</label>
+                        <input type="number" id="editDistancia" min="1" max="500" required>
+                    </div>
+                    <button type="submit" class="btn-save">Guardar Preferencias</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="home.html" class="nav-item">
+                <span class="material-icons">local_fire_department</span>
+                <span>Descubre</span>
+            </a>
+            <a href="matches.html" class="nav-item">
+                <span class="material-icons">favorite</span>
+                <span>Matches</span>
+            </a>
+            <a href="profile.html" class="nav-item active">
+                <span class="material-icons">person</span>
+                <span>Perfil</span>
+            </a>
+        </div>
+
+        <script>
+            const API_URL = 'http://localhost:8080/api';
+            let currentUserId = localStorage.getItem('userId');
+            let userData = {};
+            let preferencesData = {};
+            let photos = [];
+
+            // Verificar autenticación
+            if (!currentUserId) {
+                window.location.href = '../index.html';
+            }
+
+            // Cargar datos al iniciar
+            window.addEventListener('load', function () {
+                loadUserProfile();
+                loadPreferences();
+                loadPhotos();
             });
-        }
 
-        // Subir foto de perfil
-        async function uploadPhoto(input) {
-            if (!input.files || !input.files[0]) return;
+            // Cargar perfil del usuario
+            async function loadUserProfile() {
+                try {
+                    const response = await fetch(`${API_URL}/usuarios/${currentUserId}`);
 
-            const file = input.files[0];
-            const formData = new FormData();
-            formData.append('foto', file);
-            formData.append('usuarioId', currentUserId);
-            formData.append('esPrincipal', true);
-
-            try {
-                const response = await fetch(`${API_URL}/fotos/upload`, {
-                    method: 'POST',
-                    body: formData
-                });
-
-                if (response.ok) {
-                    showSuccess('Foto de perfil actualizada');
-                    loadUserProfile();
-                } else {
-                    alert('Error al subir la foto');
+                    if (response.ok) {
+                        userData = await response.json();
+                        displayUserProfile();
+                    } else {
+                        console.error('Error al cargar perfil');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
                 }
-            } catch (error) {
-                console.error('Error:', error);
-                alert('Error de conexión');
             }
-        }
 
-        // Agregar foto
-        async function addPhoto(input) {
-            if (!input.files || !input.files[0]) return;
+            // Mostrar datos del perfil
+            function displayUserProfile() {
+                document.getElementById('profileName').textContent = userData.nombre || 'Usuario';
+                document.getElementById('profileNickname').textContent = `@${userData.nickname}`;
+                document.getElementById('infoNombre').textContent = userData.nombre || '-';
+                document.getElementById('infoEdad').textContent = userData.edad || '-';
+                document.getElementById('infoGenero').textContent = userData.genero || '-';
+                document.getElementById('infoCiudad').textContent = userData.ciudad || '-';
+                document.getElementById('infoEmail').textContent = userData.email || '-';
+                document.getElementById('infoDescripcion').textContent = userData.descripcion || 'Sin descripción';
 
-            const file = input.files[0];
-            const formData = new FormData();
-            formData.append('foto', file);
-            formData.append('usuarioId', currentUserId);
-            formData.append('esPrincipal', false);
+                const photoUrl = userData.fotoPerfil || `https://ui-avatars.com/api/?name=${encodeURIComponent(userData.nombre)}&size=300&background=FE3C72&color=fff`;
+                document.getElementById('profilePhoto').src = photoUrl;
+            }
 
-            try {
-                const response = await fetch(`${API_URL}/fotos/upload`, {
-                    method: 'POST',
-                    body: formData
-                });
+            // Cargar preferencias
+            async function loadPreferences() {
+                try {
+                    const response = await fetch(`${API_URL}/preferencias/usuario/${currentUserId}`);
 
-                if (response.ok) {
-                    showSuccess('Foto agregada exitosamente');
-                    loadPhotos();
-                } else {
-                    alert('Error al subir la foto');
+                    if (response.ok) {
+                        preferencesData = await response.json();
+                        displayPreferences();
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
                 }
-            } catch (error) {
-                console.error('Error:', error);
-                alert('Error de conexión');
             }
-        }
 
-        // Eliminar foto
-        async function deletePhoto(photoId) {
-            if (!confirm('¿Eliminar esta foto?')) return;
+            // Mostrar preferencias
+            function displayPreferences() {
+                const interes = preferencesData.interesMostrar === 'MASCULINO' ? 'Hombres' :
+                        preferencesData.interesMostrar === 'FEMENINO' ? 'Mujeres' : 'Todos';
+                document.getElementById('prefInteres').textContent = interes;
+                document.getElementById('prefEdad').textContent = `${preferencesData.edadMin || 18} - ${preferencesData.edadMax || 50} años`;
+                document.getElementById('prefDistancia').textContent = `${preferencesData.distanciaMaxima || 50} km`;
+            }
 
-            try {
-                const response = await fetch(`${API_URL}/fotos/${photoId}`, {
-                    method: 'DELETE'
-                });
+            // Cargar fotos
+            async function loadPhotos() {
+                try {
+                    const response = await fetch(`${API_URL}/fotos/usuario/${currentUserId}`);
 
-                if (response.ok) {
-                    showSuccess('Foto eliminada');
-                    loadPhotos();
-                } else {
-                    alert('Error al eliminar la foto');
+                    if (response.ok) {
+                        photos = await response.json();
+                        displayPhotos();
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
                 }
-            } catch (error) {
-                console.error('Error:', error);
-                alert('Error de conexión');
             }
-        }
 
-        // Abrir modal de edición
-        function openEditModal() {
-            document.getElementById('editNombre').value = userData.nombre || '';
-            document.getElementById('editEdad').value = userData.edad || '';
-            document.getElementById('editGenero').value = userData.genero || '';
-            document.getElementById('editCiudad').value = userData.ciudad || '';
-            document.getElementById('editDescripcion').value = userData.descripcion || '';
-            document.getElementById('editModal').style.display = 'flex';
-        }
+            // Mostrar fotos
+            function displayPhotos() {
+                const grid = document.getElementById('photosGrid');
+                grid.innerHTML = `
+                    <div class="photo-item add-photo" onclick="document.getElementById('addPhotoInput').click()">
+                        <span class="material-icons">add</span>
+                        <span style="font-size: 12px;">Agregar</span>
+                    </div>
+                `;
 
-        function closeEditModal() {
-            document.getElementById('editModal').style.display = 'none';
-        }
-
-        // Guardar cambios del perfil
-        document.getElementById('editForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-
-            const updatedData = {
-                ...userData,
-                nombre: document.getElementById('editNombre').value.trim(),
-                edad: parseInt(document.getElementById('editEdad').value),
-                genero: document.getElementById('editGenero').value,
-                ciudad: document.getElementById('editCiudad').value.trim(),
-                descripcion: document.getElementById('editDescripcion').value.trim()
-            };
-
-            try {
-                const response = await fetch(`${API_URL}/usuarios/${currentUserId}`, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(updatedData)
+                photos.forEach(photo => {
+                    const photoItem = document.createElement('div');
+                    photoItem.className = 'photo-item';
+                    photoItem.innerHTML = `
+                        <img src="${photo.url}" alt="Foto">
+                        <button class="delete-photo-btn" onclick="deletePhoto(${photo.id})">
+                            <span class="material-icons">close</span>
+                        </button>
+                    `;
+                    grid.appendChild(photoItem);
                 });
+            }
 
-                if (response.ok) {
-                    showSuccess('Perfil actualizado exitosamente');
+            // Subir foto de perfil
+            async function uploadPhoto(input) {
+                if (!input.files || !input.files[0])
+                    return;
+
+                const file = input.files[0];
+                const formData = new FormData();
+                formData.append('foto', file);
+                formData.append('usuarioId', currentUserId);
+                formData.append('esPrincipal', true);
+
+                try {
+                    const response = await fetch(`${API_URL}/fotos/upload`, {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    if (response.ok) {
+                        showSuccess('Foto de perfil actualizada');
+                        loadUserProfile();
+                    } else {
+                        alert('Error al subir la foto');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Error de conexión');
+                }
+            }
+
+            // Agregar foto
+            async function addPhoto(input) {
+                if (!input.files || !input.files[0])
+                    return;
+
+                const file = input.files[0];
+                const formData = new FormData();
+                formData.append('foto', file);
+                formData.append('usuarioId', currentUserId);
+                formData.append('esPrincipal', false);
+
+                try {
+                    const response = await fetch(`${API_URL}/fotos/upload`, {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    if (response.ok) {
+                        showSuccess('Foto agregada exitosamente');
+                        loadPhotos();
+                    } else {
+                        alert('Error al subir la foto');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Error de conexión');
+                }
+            }
+
+            // Eliminar foto
+            async function deletePhoto(photoId) {
+                if (!confirm('¿Eliminar esta foto?'))
+                    return;
+
+                try {
+                    const response = await fetch(`${API_URL}/fotos/${photoId}`, {
+                        method: 'DELETE'
+                    });
+
+                    if (response.ok) {
+                        showSuccess('Foto eliminada');
+                        loadPhotos();
+                    } else {
+                        alert('Error al eliminar la foto');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Error de conexión');
+                }
+            }
+
+            // Abrir modal de edición
+            function openEditModal() {
+                document.getElementById('editNombre').value = userData.nombre || '';
+                document.getElementById('editEdad').value = userData.edad || '';
+                document.getElementById('editGenero').value = userData.genero || '';
+                document.getElementById('editCiudad').value = userData.ciudad || '';
+                document.getElementById('editDescripcion').value = userData.descripcion || '';
+                document.getElementById('editModal').style.display = 'flex';
+            }
+
+            function closeEditModal() {
+                document.getElementById('editModal').style.display = 'none';
+            }
+
+            // Guardar cambios del perfil
+            document.getElementById('editForm').addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+                const updatedData = {
+                    ...userData,
+                    nombre: document.getElementById('editNombre').value.trim(),
+                    edad: parseInt(document.getElementById('editEdad').value),
+                    genero: document.getElementById('editGenero').value,
+                    ciudad: document.getElementById('editCiudad').value.trim(),
+                    descripcion: document.getElementById('editDescripcion').value.trim()
+                };
+
+                try {
+                    const response = await fetch(`${API_URL}/usuarios/${currentUserId}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(updatedData)
+                    });
+
+                    if (response.ok) {
+                        showSuccess('Perfil actualizado exitosamente');
+                        closeEditModal();
+                        loadUserProfile();
+                    } else {
+                        alert('Error al actualizar el perfil');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Error de conexión');
+                }
+            });
+
+            // Abrir modal de preferencias
+            function openPreferencesModal() {
+                document.getElementById('editInteres').value = preferencesData.interesMostrar || '';
+                document.getElementById('editEdadMin').value = preferencesData.edadMin || 18;
+                document.getElementById('editEdadMax').value = preferencesData.edadMax || 50;
+                document.getElementById('editDistancia').value = preferencesData.distanciaMaxima || 50;
+                document.getElementById('preferencesModal').style.display = 'flex';
+            }
+
+            function closePreferencesModal() {
+                document.getElementById('preferencesModal').style.display = 'none';
+            }
+
+            // Guardar preferencias
+            document.getElementById('preferencesForm').addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+                const edadMin = parseInt(document.getElementById('editEdadMin').value);
+                const edadMax = parseInt(document.getElementById('editEdadMax').value);
+
+                // Validar edades
+                if (edadMin > edadMax) {
+                    alert('La edad mínima no puede ser mayor que la máxima');
+                    return;
+                }
+
+                const updatedPreferences = {
+                    ...preferencesData,
+                    interesMostrar: document.getElementById('editInteres').value,
+                    edadMin: edadMin,
+                    edadMax: edadMax,
+                    distanciaMaxima: parseInt(document.getElementById('editDistancia').value)
+                };
+
+                try {
+                    const response = await fetch(`${API_URL}/preferencias/${preferencesData.id}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(updatedPreferences)
+                    });
+
+                    if (response.ok) {
+                        showSuccess('Preferencias actualizadas exitosamente');
+                        closePreferencesModal();
+                        loadPreferences();
+                    } else {
+                        alert('Error al actualizar preferencias');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Error de conexión');
+                }
+            });
+
+            // Mostrar mensaje de éxito
+            function showSuccess(message) {
+                const successDiv = document.getElementById('successMessage');
+                const successText = document.getElementById('successText');
+                if (successDiv && successText) {
+                    successText.textContent = message;
+                    successDiv.style.display = 'flex';
+                    setTimeout(() => {
+                        successDiv.style.display = 'none';
+                    }, 3000);
+                }
+            }
+
+            // Cerrar sesión
+            function logout() {
+                if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+                    localStorage.clear();
+                    window.location.href = '../index.html';
+                }
+            }
+
+            // Cerrar modales al hacer clic fuera
+            window.onclick = function (event) {
+                const editModal = document.getElementById('editModal');
+                const prefModal = document.getElementById('preferencesModal');
+
+                if (event.target === editModal) {
                     closeEditModal();
-                    loadUserProfile();
-                } else {
-                    alert('Error al actualizar el perfil');
                 }
-            } catch (error) {
-                console.error('Error:', error);
-                alert('Error de conexión');
+                if (event.target === prefModal) {
+                    closePreferencesModal();
+                }
             }
-        });
 
-        // Abrir modal de preferencias
-        function openPreferencesModal() {
-            document.getElementById('editInteres').value = preferencesData.interesMostrar || '';
-            document.getElementById('editEdadMin').value = preferencesData.edadMin || 18;
-            document.getElementById('editEdadMax').value = preferencesData.edadMax || 50;
-            document.getElementById('editDistancia').value = preferencesData.distanciaMaxima || 50;
-            document.getElementById('preferencesModal').style.display = 'flex';
-        }
+            // Prevenir cierre del modal al hacer clic dentro del contenido
+            document.querySelectorAll('.modal-content').forEach(modal => {
+                modal.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                });
+            });
 
-        function closePreferencesModal() {
-            document.getElementById('preferencesModal').style.display = 'none';
-        }
 
-        // Guardar preferencias
-        document.getElementById('preferencesForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-
-            const updatedPreferences = {
-                ...preferencesData,
-                interesMostrar: document.getElementById('editInteres').value,
-                edadMin: parseInt(document.getElementById('editEdadMin').value),
-                edadMax: parseInt(document.getElementById('editEdadMax').value),
-                distanciaMaxima: parseInt(document.getElementById('editDistancia
+            // Cerrar modales con tecla ESC
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    closeEditModal();
+                    closePreferencesModal();
+                }
+            });
+        </script>
+    </body>
+</html>
